@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safra em Jogo: Produtor por um Dia | Agrinho 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main id="app">
+
+    <section id="screen-start" class="screen active">
+      <div class="container">
+        <div class="panel hero">
+          <div>
+            <div class="tag">🌱 Agrinho 2026 • Programação • 1º ano do Ensino Médio</div>
+
+            <h1>Safra em Jogo:<br>Produtor por um Dia</h1>
+
+            <p class="subtitle">
+              Um game educativo sobre produção em grande escala, tomada de decisão,
+              clima, solo, pragas, lucro e sustentabilidade.
+            </p>
+
+            <div class="theme-box">
+              <strong>Tema:</strong> Agro forte, futuro sustentável: equilíbrio entre produção e meio ambiente.
+            </div>
+
+            <p>
+              Controle o trator, escolha caminhos e enfrente decisões reais de uma safra de grãos.
+              Cada escolha altera água, solo, produção, lucro e sustentabilidade.
+            </p>
+
+            <div class="btn-row">
+              <button id="btn-start" class="btn btn-primary" type="button">
+                Iniciar safra 🚜
+              </button>
+
+              <button id="btn-how" class="btn btn-ghost" type="button">
+                Entender o jogo
+              </button>
+            </div>
+
+            <p class="footer-note">
+              Cada escolha e cada decisão impactam na produção e, consequentemente,
+              na disponibilidade de alimentos disponíveis para a população.
+            </p>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="cloud">☁️</div>
+            <div class="field-lines"></div>
+            <div class="tractor-hero">🚜</div>
+            <div class="grain">🌽</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-how" class="screen">
+      <div class="container">
+        <div class="panel">
+          <div class="tag">🎮 Como jogar</div>
+
+          <h2>Dirija o trator até o caminho escolhido</h2>
+
+          <p class="subtitle">
+            Em cada fase, leia o problema do produtor rural e conduza o trator até uma das três opções.
+            O caminho escolhido muda os indicadores da propriedade.
+          </p>
+
+          <div class="grid-2">
+            <article class="info-card">
+              <strong>🎮 Movimento</strong>
+              <p>Use as setas do teclado ou os botões na tela para mover o trator.</p>
+            </article>
+
+            <article class="info-card">
+              <strong>🛤️ Caminhos</strong>
+              <p>Cada fase tem três estradas: A, B e C. Ao encostar em uma delas, a resposta é escolhida.</p>
+            </article>
+
+            <article class="info-card">
+              <strong>📊 Indicadores</strong>
+              <p>Água, solo, produção, lucro e sustentabilidade mudam conforme suas decisões.</p>
+            </article>
+
+            <article class="info-card">
+              <strong>🌱 Aprendizagem</strong>
+              <p>O jogo mostra que produzir em grande escala exige técnica, planejamento e equilíbrio ambiental.</p>
+            </article>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" type="button" data-go="screen-crop">
+              Escolher cultura
+            </button>
+
+            <button class="btn btn-ghost" type="button" data-go="screen-start">
+              Voltar
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-crop" class="screen">
+      <div class="container">
+        <div class="panel">
+          <div class="tag">🌾 Etapa inicial</div>
+
+          <h2>Escolha a cultura principal da sua safra</h2>
+
+          <p class="subtitle">
+            A experiência representa decisões comuns da produção agrícola em grande escala,
+            especialmente milho, soja e commodities.
+          </p>
+
+          <div class="crop-grid">
+            <button class="crop-card" type="button" data-crop="soja">
+              <span class="crop-emoji">🌱</span>
+              <strong>Soja</strong>
+              <span>
+                Grande importância econômica, exige atenção ao clima, solo,
+                ervas daninhas e janela de plantio.
+              </span>
+            </button>
+
+            <button class="crop-card" type="button" data-crop="milho">
+              <span class="crop-emoji">🌽</span>
+              <strong>Milho</strong>
+              <span>
+                Exige manejo de fertilidade, chuva, irrigação, lagartas
+                e boa estratégia de colheita.
+              </span>
+            </button>
+
+            <button class="crop-card" type="button" data-crop="graos">
+              <span class="crop-emoji">🚜</span>
+              <strong>Grãos em geral</strong>
+              <span>
+                Simula uma propriedade produtora de commodities agrícolas em larga escala.
+              </span>
+            </button>
+          </div>
+
+          <div class="btn-row">
+            <button id="btn-confirm-crop" class="btn btn-primary" type="button" disabled>
+              Começar o desafio
+            </button>
+
+            <button class="btn btn-ghost" type="button" data-go="screen-start">
+              Voltar
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-game" class="screen">
+      <div class="container game-container">
+        <div class="game-layout">
+
+          <aside class="sidebar">
+            <div class="score-panel">
+              <div class="crop-badge">
+                <span id="crop-icon">🌱</span>
+                <div>
+                  <strong id="crop-name">Soja</strong>
+                  <small>Safra em andamento</small>
+                </div>
+              </div>
+
+              <div id="indicators"></div>
+
+              <div class="progress-box">
+                <div class="indicator-top">
+                  <span class="indicator-name">Progresso da safra</span>
+                  <span class="indicator-value" id="progress-text">1/10</span>
+                </div>
+
+                <div class="progress-line">
+                  <div id="progress-fill" class="progress-fill"></div>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <section class="phase-card">
+            <div class="phase-meta">
+              <span class="pill" id="phase-pill">Fase 1 de 10</span>
+              <span class="pill">🎮 Use as setas</span>
+              <span class="pill">🚜 Encoste no caminho escolhido</span>
+            </div>
+
+            <h2 id="phase-title">Carregando fase...</h2>
+
+            <p id="phase-scenario" class="scenario"></p>
+
+            <div id="phase-learning" class="learning-box"></div>
+
+            <div class="route-list" id="route-list"></div>
+
+            <div id="game-map" class="game-map" tabindex="0" aria-label="Área do jogo. Use as setas para mover o trator.">
+              <div class="map-title">Leve o trator pela estrada até uma decisão</div>
+
+              <svg class="roads-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path class="road-edge" d="M50 88 C48 70 36 50 18 28"></path>
+                <path class="road-edge" d="M50 88 C50 68 50 42 50 17"></path>
+                <path class="road-edge" d="M50 88 C52 70 64 50 82 28"></path>
+
+                <path id="road-main-0" class="road-main" d="M50 88 C48 70 36 50 18 28"></path>
+                <path id="road-main-1" class="road-main" d="M50 88 C50 68 50 42 50 17"></path>
+                <path id="road-main-2" class="road-main" d="M50 88 C52 70 64 50 82 28"></path>
+
+                <path class="road-line" d="M50 88 C48 70 36 50 18 28"></path>
+                <path class="road-line" d="M50 88 C50 68 50 42 50 17"></path>
+                <path class="road-line" d="M50 88 C52 70 64 50 82 28"></path>
+              </svg>
+
+              <div class="path-name path-a">Caminho A</div>
+              <div class="path-name path-b">Caminho B</div>
+              <div class="path-name path-c">Caminho C</div>
+
+              <div class="farm-detail detail-1">🌳</div>
+              <div class="farm-detail detail-2">💧</div>
+              <div class="farm-detail detail-3">🌾</div>
+              <div class="farm-detail detail-4">☁️</div>
+
+              <div id="destinations"></div>
+              <div id="player" class="player" aria-label="Trator do jogador">🚜</div>
+            </div>
+
+            <div class="mobile-controls" aria-label="Controles do jogo">
+              <button class="move-btn up" type="button" data-move="up">▲</button>
+              <button class="move-btn left" type="button" data-move="left">◀</button>
+              <button class="move-btn down" type="button" data-move="down">▼</button>
+              <button class="move-btn right" type="button" data-move="right">▶</button>
+            </div>
+
+            <div id="feedback" class="feedback"></div>
+
+            <div class="phase-actions">
+              <button id="btn-next-phase" class="btn btn-primary" type="button" disabled>
+                Próxima fase
+              </button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-result" class="screen">
+      <div class="container">
+        <div class="panel">
+          <div class="tag">🏁 Resultado final</div>
+
+          <div class="result-layout">
+            <div>
+              <h2 id="final-title">Resultado da safra</h2>
+
+              <div id="final-score" class="final-score">0</div>
+
+              <p id="final-message" class="subtitle"></p>
+
+              <div id="final-indicators"></div>
+
+              <div class="result-card">
+                <strong>📌 Reflexão Agrinho</strong>
+                <p id="final-reflection">
+                  Produzir em grande escala exige planejamento, investimento,
+                  conhecimento técnico e responsabilidade ambiental.
+                </p>
+              </div>
+
+              <div class="btn-row">
+                <button id="btn-copy-report" class="btn btn-green" type="button">
+                  Copiar relatório
+                </button>
+
+                <button id="btn-restart" class="btn btn-primary" type="button">
+                  Jogar novamente
+                </button>
+
+                <button class="btn btn-ghost" type="button" data-go="screen-start">
+                  Início
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <h3>Trilha de decisões</h3>
+              <div id="history-list" class="history-list"></div>
+            </div>
+          </div>
+
+          <p class="footer-note">
+            Os indicadores são uma simulação educativa. O objetivo é compreender relações entre produção,
+            clima, solo, água, lucro e sustentabilidade, não medir uma propriedade real.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
